@@ -17,15 +17,15 @@ import { FloralDivider } from './FloralDivider'
 const PRENUP_PHOTOS: readonly { src: string; alt: string }[] = [
   // {
   //   src: '/gallery/prenup-01.jpg',
-  //   alt: 'Paul and Yan smiling together as he points to her engagement ring',
+  //   alt: 'Florante and Efamae Kaecy smiling together',
   // },
 
-  // { src: '/gallery/prenup-03.jpg', alt: 'Paul and Yan prenup photo 3' },
-  // { src: '/gallery/prenup-09.jpg', alt: 'Paul and Yan prenup photo 9' },
-  // { src: '/gallery/prenup-10.jpg', alt: 'Paul and Yan prenup photo 10' },
-  // { src: '/gallery/prenup-04.jpg', alt: 'Paul and Yan prenup photo 4' },
-  // { src: '/gallery/prenup-05.jpg', alt: 'Paul and Yan prenup photo 5' },
-  // { src: '/gallery/prenup-08.jpg', alt: 'Paul and Yan prenup photo 8' },
+  // { src: '/gallery/prenup-03.jpg', alt: 'Florante and Efamae Kaecy prenup photo 3' },
+  // { src: '/gallery/prenup-09.jpg', alt: 'Florante and Efamae Kaecy prenup photo 9' },
+  // { src: '/gallery/prenup-10.jpg', alt: 'Florante and Efamae Kaecy prenup photo 10' },
+  // { src: '/gallery/prenup-04.jpg', alt: 'Florante and Efamae Kaecy prenup photo 4' },
+  // { src: '/gallery/prenup-05.jpg', alt: 'Florante and Efamae Kaecy prenup photo 5' },
+  // { src: '/gallery/prenup-08.jpg', alt: 'Florante and Efamae Kaecy prenup photo 8' },
 ]
 
 type Photo = (typeof PRENUP_PHOTOS)[number]

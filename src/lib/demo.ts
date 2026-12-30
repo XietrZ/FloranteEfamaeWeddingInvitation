@@ -47,7 +47,7 @@ function createToken() {
 function defaultSettings(): WeddingSettings {
   return {
     id: 'demo-settings',
-    couple_names: 'Paul Alvin & Dianne Joy',
+    couple_names: 'Florante & Efamae Kaecy',
     wedding_date: '2027-06-12T15:00:00+08:00',
     invitation_message:
       'With joyful hearts, we invite you to witness our vows and celebrate the beginning of our life together.',

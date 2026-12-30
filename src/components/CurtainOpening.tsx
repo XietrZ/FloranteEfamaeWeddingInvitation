@@ -64,13 +64,13 @@ function PearlPaper({ className = '' }: { className?: string }) {
   )
 }
 
-/** Sage wax seal asset — includes embossed P & Y (transparent PNG) */
+/** Sage wax seal asset — includes embossed initials (transparent PNG) */
 function WaxSeal() {
   return (
     <div className="relative h-full w-full">
       <img
         src="/wax-seal-sage.png"
-        alt="P & Y wax seal"
+        alt="F & E wax seal"
         draggable={false}
         className="pointer-events-none h-full w-full select-none object-contain drop-shadow-[0_10px_16px_rgba(63,70,56,0.28)]"
       />

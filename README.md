@@ -1,4 +1,4 @@
-# Paul Alvin & Dianne Joy — Wedding Invitation
+# Florante & Efamae Kaecy — Wedding Invitation
 
 A premium digital wedding invitation built with React, TypeScript, Tailwind CSS, Framer Motion, Firebase, and Vercel.
 

@@ -44,7 +44,7 @@ export function ThankYou({ coupleNames }: ThankYouProps) {
       />
 
       <p className="mt-20 font-display text-base leading-snug text-sage-900">
-        #JOYfulALVINturewiththeYAN
+        #FloranteAndEfamae
       </p>
     </motion.section>
   )

@@ -22,10 +22,10 @@ function splitCoupleNames(names: string): { groom: string; bride: string } | nul
 
 /**
  * Stacked couple names:
- *   Paul Alvin
+ *   Florante
  *   &
- *   Dianne Joy
- * Or inline: Paul Alvin & Dianne Joy (shrinks to stay one line).
+ *   Efamae Kaecy
+ * Or inline: Florante & Efamae Kaecy (shrinks to stay one line).
  * Default script is Great Vibes; intro cards pass Italianno.
  * Ampersand uses Cormorant Garamond, with short hairline rules on intros.
  */
