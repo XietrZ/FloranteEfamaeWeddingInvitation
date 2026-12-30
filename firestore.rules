@@ -1,0 +1,239 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: admins
+    // Document ID: Firebase Auth UID
+    // Fields:
+    //   - email: string (required)
+    //   - created_at: string ISO timestamp (required)
+    //
+    // Collection: wedding_settings
+    // Document ID: main
+    // Public wedding details used by the invitation pages.
+    //
+    // Collection: wedding_faqs
+    // Document ID: auto ID
+    // Fields: question, answer, display_order, is_active, created_at
+    //
+    // Collection: guests
+    // Document ID: auto ID
+    // Admin-only full guest records, including tokens and notes.
+    //
+    // Collection: invitations
+    // Document ID: invitation token
+    // Public invite payload. Knowing the token is the guest credential.
+    // Fields: guest_name, invitation_token, rsvp_status, decline_reason,
+    //         personal_message, party_size, submitted_at
+    //
+    // ===============================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidOptionalString(value, maxLen) {
+      return value == null || (value is string && value.size() <= maxLen);
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasOnly(['email', 'created_at'])
+        && data.email is string
+        && data.email.size() > 3
+        && data.email.size() <= 320
+        && data.created_at is string
+        && data.created_at.size() <= 40;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasOnly([
+          'id',
+          'couple_names',
+          'wedding_date',
+          'invitation_message',
+          'ceremony_location',
+          'ceremony_address',
+          'ceremony_maps_url',
+          'reception_location',
+          'reception_address',
+          'reception_maps_url',
+          'schedule_info',
+          'dress_code',
+          'colors_to_avoid',
+          'plus_one_policy',
+          'children_policy',
+          'parking_info',
+          'contact_info',
+          'allow_rsvp_updates',
+          'created_at',
+          'updated_at'
+        ])
+        && data.couple_names is string
+        && data.couple_names.size() > 0
+        && data.couple_names.size() <= 120
+        && data.wedding_date is string
+        && data.wedding_date.size() <= 40
+        && data.invitation_message is string
+        && data.invitation_message.size() <= 2000
+        && data.allow_rsvp_updates is bool;
+    }
+
+    function isValidFaq(data) {
+      return data.keys().hasOnly([
+          'id',
+          'question',
+          'answer',
+          'display_order',
+          'is_active',
+          'created_at'
+        ])
+        && data.question is string
+        && data.question.size() > 0
+        && data.question.size() <= 300
+        && data.answer is string
+        && data.answer.size() > 0
+        && data.answer.size() <= 4000
+        && data.display_order is number
+        && data.is_active is bool;
+    }
+
+    function isValidGuest(data) {
+      return data.keys().hasOnly([
+          'id',
+          'guest_name',
+          'full_name',
+          'guest_side',
+          'entourage',
+          'category',
+          'is_link_sent',
+          'invitation_token',
+          'rsvp_status',
+          'decline_reason',
+          'personal_message',
+          'party_size',
+          'linked_guest_id',
+          'admin_notes',
+          'submitted_at',
+          'created_at',
+          'updated_at'
+        ])
+        && data.guest_name is string
+        && data.guest_name.size() > 0
+        && data.guest_name.size() <= 160
+        && isValidOptionalString(data.full_name, 160)
+        && data.guest_side in ['groom', 'bride', 'both']
+        && isValidOptionalString(data.entourage, 80)
+        && isValidOptionalString(data.category, 80)
+        && data.is_link_sent is bool
+        && data.invitation_token is string
+        && data.invitation_token.size() >= 8
+        && data.invitation_token.size() <= 80
+        && data.rsvp_status in ['pending', 'accepted', 'declined']
+        && isValidOptionalString(data.decline_reason, 1000)
+        && isValidOptionalString(data.personal_message, 2000)
+        && data.party_size is number
+        && data.party_size >= 0
+        && data.party_size <= 50
+        && isValidOptionalString(data.linked_guest_id, 80)
+        && isValidOptionalString(data.admin_notes, 2000)
+        && isValidOptionalString(data.submitted_at, 40)
+        && data.created_at is string
+        && data.updated_at is string;
+    }
+
+    function isValidInvitation(data) {
+      return data.keys().hasOnly([
+          'guest_name',
+          'invitation_token',
+          'rsvp_status',
+          'decline_reason',
+          'personal_message',
+          'party_size',
+          'submitted_at'
+        ])
+        && data.guest_name is string
+        && data.guest_name.size() > 0
+        && data.guest_name.size() <= 160
+        && data.invitation_token is string
+        && data.invitation_token.size() >= 8
+        && data.invitation_token.size() <= 80
+        && data.rsvp_status in ['pending', 'accepted', 'declined']
+        && isValidOptionalString(data.decline_reason, 1000)
+        && isValidOptionalString(data.personal_message, 2000)
+        && data.party_size is number
+        && data.party_size >= 0
+        && data.party_size <= 50
+        && isValidOptionalString(data.submitted_at, 40);
+    }
+
+    function rsvpUpdatesAllowed() {
+      return resource.data.rsvp_status == 'pending'
+        || get(/databases/$(database)/documents/wedding_settings/main).data.allow_rsvp_updates == true;
+    }
+
+    function isGuestRsvpUpdate() {
+      return isValidInvitation(request.resource.data)
+        && request.resource.data.invitation_token == resource.data.invitation_token
+        && request.resource.data.guest_name == resource.data.guest_name
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['rsvp_status', 'decline_reason', 'personal_message', 'party_size', 'submitted_at'])
+        && request.resource.data.rsvp_status in ['accepted', 'declined']
+        && rsvpUpdatesAllowed()
+        && (
+          request.resource.data.rsvp_status != 'declined'
+          || (
+            request.resource.data.decline_reason is string
+            && request.resource.data.decline_reason.size() >= 2
+          )
+        );
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update: if false;
+      allow delete: if false;
+    }
+
+    match /wedding_settings/{id} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /wedding_faqs/{id} {
+      allow get: if resource.data.is_active == true || isAdmin();
+      allow list: if isAdmin() || resource.data.is_active == true;
+      allow create, update: if isAdmin() && isValidFaq(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /guests/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() && isValidGuest(request.resource.data);
+    }
+
+    match /invitations/{token} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidInvitation(request.resource.data)
+        && request.resource.data.invitation_token == token;
+      allow update: if (
+          isAdmin()
+          && isValidInvitation(request.resource.data)
+          && request.resource.data.invitation_token == token
+        ) || isGuestRsvpUpdate();
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-sage-50: #f4f7f4;
+  --color-sage-100: #e4ebe4;
+  --color-sage-200: #c8d5c8;
+  --color-sage-300: #a3b8a3;
+  --color-sage-400: #7d977d;
+  --color-sage-500: #5f7a5f;
+  --color-sage-600: #4a614a;
+  --color-sage-700: #3c4e3c;
+  --color-sage-800: #324032;
+  --color-sage-900: #2a352a;
+
+  --color-beige-50: #fbf9f5;
+  --color-beige-100: #f3eee6;
+  --color-beige-200: #e8dfd2;
+  --color-beige-300: #d6c7b3;
+  --color-beige-400: #c2ab91;
+  --color-beige-500: #b09478;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-couple: 'Great Vibes', cursive;
+  /* --font-couple: 'Liana Regular', 'Liana', var(--font-script), cursive; */
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    color: var(--color-sage-900);
+    background-color: var(--color-beige-50);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    position: relative;
+    isolation: isolate;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: var(--color-sage-200);
+    color: var(--color-sage-900);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-couple {
+    font-family: var(--font-couple);
+    font-weight: 400;
+  }
+}
+
+/*
+ * Invitation frame: cap overall width on large screens (centered).
+ * Burnt edge asset is unchanged — object-fill on this capped box keeps edge weight stable.
+ */
+:root {
+  --invite-frame-max: 28rem;
+  /* Whitespace outside the burnt border (all sides) */
+  --invite-border-inset: 1.0rem;
+  /* Extra clip so scrolling content stays inside the burnt artwork */
+  --invite-content-clip: 1.55rem;
+  /* Padding from the clipped edge inward to content */
+  --invite-frame: 1.35rem;
+  --invite-top-bottom-adjust-white: 0.5rem;
+  --invite-next-size: 2.5rem;
+  /* Distance from viewport edge to the outer frame when centered */
+  --invite-frame-gutter: max(0px, calc((100vw - min(100vw, var(--invite-frame-max))) / 2));
+  /* Floating controls — low on the invitation, almost on the bottom burnt border */
+  --invite-controls-bottom: calc(var(--invite-border-inset) + 1.15rem);
+  --invite-controls-inset-x: calc(
+    var(--invite-frame-gutter) + var(--invite-border-inset) + 1.5rem
+  );
+}
+
+/* Guest invitation page — embossed ginkgo paper outside the burnt frame only */
+.invite-page-backdrop {
+  background-color: var(--color-beige-50);
+  background-image: url('/envelope-pearl-texture.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Lock page scroll — invitation content scrolls only inside the burnt frame */
+body:has(.invite-shell) {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.invite-shell {
+  position: relative;
+  width: min(100%, var(--invite-frame-max));
+  margin-inline: auto;
+  min-height: 100dvh;
+  /* Pads are from the clipped edge inward */
+  --invite-pad-x: var(--invite-frame);
+  --invite-pad-y: var(--invite-frame);
+  --invite-pad-bottom: calc(var(--invite-frame) + var(--invite-next-size) + 1rem);
+  --invite-viewport-height: calc(
+    100dvh - (var(--invite-border-inset) * 2) - (var(--invite-content-clip) * 2)
+  );
+}
+
+/* Center with left/right + margin (no transform) so fixed UI stays viewport-fixed. */
+.deckled-border,
+.invite-viewport {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+}
+
+/* Outer burnt frame */
+.deckled-border {
+  top: var(--invite-border-inset);
+  bottom: var(--invite-border-inset);
+  width: min(
+    calc(100% - (var(--invite-border-inset) * 2)),
+    calc(var(--invite-frame-max) - (var(--invite-border-inset) * 2))
+  );
+  z-index: 20;
+}
+
+/* Single invitation scroller inside the burnt artwork — content never reaches the scorched edge. */
+.invite-viewport {
+  top: calc(var(--invite-border-inset) + var(--invite-content-clip) + var(--invite-top-bottom-adjust-white));
+  bottom: calc(var(--invite-border-inset) + var(--invite-content-clip) + var(--invite-top-bottom-adjust-white));
+  width: min(
+    calc(100% - (var(--invite-border-inset) * 2) - (var(--invite-content-clip) * 2)),
+    calc(var(--invite-frame-max) - (var(--invite-border-inset) * 2) - (var(--invite-content-clip) * 2))
+  );
+  z-index:10;
+  /* Cover the emboss so only beige paper shows inside the frame */
+  background-color: var(--color-beige-100);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.invite-viewport::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.invite-shell main {
+  padding-left: var(--invite-pad-x);
+  padding-right: var(--invite-pad-x);
+}
+
+.invite-section {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding-top: var(--invite-pad-y);
+  padding-bottom: var(--invite-pad-bottom);
+  overflow: visible;
+}
+
+/* Hide pager controls while entourage / FAQ dialogs are open */
+body.invite-dialog-open .invite-rsvp-btn,
+body.invite-dialog-open .invite-prev-btn,
+body.invite-dialog-open .invite-next-btn {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Controls sit low on the invitation — almost on the bottom burnt border */
+.invite-prev-btn,
+.invite-next-btn,
+.invite-rsvp-btn,
+.invite-music-btn {
+  bottom: var(--invite-controls-bottom);
+}
+
+/* ↑↓ sit side by side near the bottom center */
+.invite-prev-btn {
+  left: calc(50% - 0.35rem);
+  transform: translateX(-100%);
+}
+
+.invite-next-btn {
+  left: calc(50% + 0.35rem);
+  transform: none;
+}
+
+/* RSVP — bottom-left on the burnt frame */
+.invite-rsvp-btn {
+  left: var(--invite-controls-inset-x);
+}
+
+/* Sound — bottom-right on the burnt frame */
+.invite-music-btn {
+  right: var(--invite-controls-inset-x);
+}
+

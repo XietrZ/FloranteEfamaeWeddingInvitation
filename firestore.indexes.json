@@ -1,0 +1,18 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "wedding_faqs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "is_active", "order": "ASCENDING" },
+        { "fieldPath": "display_order", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "guests",
+      "queryScope": "COLLECTION",
+      "fields": [{ "fieldPath": "created_at", "order": "DESCENDING" }]
+    }
+  ],
+  "fieldOverrides": []
+}
