@@ -15,10 +15,30 @@ import { FloralDivider } from './FloralDivider'
  * Add files under public/gallery/ and list them here.
  */
 const PRENUP_PHOTOS: readonly { src: string; alt: string }[] = [
-  // {
-  //   src: '/gallery/prenup-01.jpg',
-  //   alt: 'Florante and Efamae Kaecy smiling together',
-  // },
+  {
+    src: '/gallery/prenup-01.jpg',
+    alt: 'Florante and Efamae Kaecy in white raising hands',
+  },
+  {
+    src: '/gallery/prenup-02.jpg',
+    alt: 'Florante and Efamae Kaecy close up',
+  },
+  {
+    src: '/gallery/prenup-03.jpg',
+    alt: 'Florante and Efamae Kaecy in payag',
+  },
+  {
+    src: '/gallery/prenup-04.jpg',
+    alt: 'Florante and Efamae Kaecy in green ',
+  },
+  {
+    src: '/gallery/prenup-05.jpg',
+    alt: 'Florante and Efamae Kaecy in green',
+  },
+  {
+    src: '/gallery/prenup-06.jpg',
+    alt: 'Florante and Efamae Kaecy in green',
+  },
 
   // { src: '/gallery/prenup-03.jpg', alt: 'Florante and Efamae Kaecy prenup photo 3' },
   // { src: '/gallery/prenup-09.jpg', alt: 'Florante and Efamae Kaecy prenup photo 9' },
