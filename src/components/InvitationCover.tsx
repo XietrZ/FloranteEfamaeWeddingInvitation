@@ -35,12 +35,12 @@ export function InvitationCover({ settings }: InvitationCoverProps) {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <BotanicalSpray className="pointer-events-none absolute -left-8 -top-6 h-40 w-40 sm:h-48 sm:w-48" />
+        <BotanicalSpray className="pointer-events-none absolute -left-8 -top-5 w-32 sm:w-40" />
         <BotanicalSpray
           flip
-          className="pointer-events-none absolute -right-8 -top-4 h-36 w-36 sm:h-44 sm:w-44"
+          className="pointer-events-none absolute -right-8 -top-4 w-28 sm:w-36"
         />
-        <BotanicalSpray className="pointer-events-none absolute -bottom-8 -left-10 h-40 w-40 sm:h-48 sm:w-48" />
+        <BotanicalSpray className="pointer-events-none absolute -bottom-8 -left-8 w-32 [transform:scaleY(-1)] sm:w-40" />
         <GoldFrame />
 
         <div className="relative z-10">

@@ -11,7 +11,7 @@ import { Gallery } from './Gallery'
 import { GuestNav, type GuestNavItem } from './GuestNav'
 import { InvitationCover } from './InvitationCover'
 import { LandingCover } from './LandingCover'
-import { MusicToggle } from './MusicToggle'
+// import { MusicToggle } from './MusicToggle'
 import { Programme } from './Programme'
 import { ThankYou } from './ThankYou'
 
@@ -69,7 +69,7 @@ export function GuestInvitation({
         items={navItems}
         showRsvpShortcut={Boolean(rsvp)}
       />
-      <MusicToggle />
+      {/* <MusicToggle /> */}
       <main>
         <InvitationCover settings={settings} />
         <Countdown weddingDate={settings.wedding_date} />

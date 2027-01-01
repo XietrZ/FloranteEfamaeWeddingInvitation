@@ -21,10 +21,10 @@ export function LandingCover({
   return (
     <section className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-6 py-16">
       <div className="guest-paper absolute inset-0" aria-hidden />
-      <BotanicalSpray className="pointer-events-none absolute -left-10 -top-8 h-56 w-56 opacity-90 sm:h-72 sm:w-72" />
+      <BotanicalSpray className="pointer-events-none absolute -left-8 -top-6 w-44 opacity-90 sm:w-56 md:w-64" />
       <BotanicalSpray
         flip
-        className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 opacity-90 sm:h-72 sm:w-72"
+        className="pointer-events-none absolute -bottom-8 -right-6 w-44 opacity-90 [transform:scaleY(-1)] sm:w-56 md:w-64"
       />
 
       <motion.div
