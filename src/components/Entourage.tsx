@@ -9,98 +9,84 @@ import { FloralDivider } from './FloralDivider'
  */
 const ENTOURAGE_LIST = {
   parentsOfTheGroom: [
-    'Mr. Alberto S. Sacedor',
-    'Mrs. Lodivina V. Sacedor',
+    'Mr. Florante A. Tercio',
+    'Mrs. Nelia K. Tercio'
+
   ],
   parentsOfTheBride: [
-    'Mr. Dominador M. Adobo',
-    'Mrs. Jocelyn S. Adobo',
+    'Mr. Edito M. Grisonez',
+    'Mrs. Carmelita P. Grisonez'
   ],
   /** Shown in two columns */
   principalSponsors: [
-    'Engr. Zosimo V. Adobo',
-    'Mayor Gemma G. Adobo',
-    'Dr. Ryan Teofel P. Arpon',
-    'Hon. Lucille C. Roa',
-    'Mr. Herman D. Donato',
-    'Dr. Alma M. Atibula',
-    'Mr. Efren C. Superable',
-    'Dr. Jenebel J. Sevillano',
-    'Hon. Crisologo S. Adobo',
-    'Mrs. Roxan S. Marilao',
-    'Ptr. Orlando S. Heguillena',
-    'Mrs. Precilla V. Luna',
-    'Mr. Arvin T. Garzon',
-    'Mrs. Mary Paz B. Garzon',
-    'Mr. Alberto L. Vaporoso',
-    'Mrs. Nonita M. Vaporoso',
-    'Mr. Elias S. Coma',
-    'Mrs. Edna S. Coma',
-    'Mr. Alejandro C. Estrera',
-    'Mrs. Marina V. Estrera',
-    'Mr. Rowel S. Sacedor',
-    'Mrs. Esperanza D. Sacedor',
-    'Mr. Gregg Dagani',
-    'Mrs. Connie S. Dagani',
-    'Mr. Joseph S. Sacedor',
-    'Mrs. Malou S. Sacedor',
-    'Mr. Michael S. Sacedor',
-    'Mrs. Tennie Rose J. Sacedor',
-    'Mr. Noelito Linao',
-    'Mrs. Rovielle Linao',
+    'mr. norberto l. requillo',
+    'mrs. rosalie b. requillo',
+    'mr. alexis s. elaba',
+    'mrs. elmor P. elaba',
+    'mr. gilberto arevalo',
+    'mrs. jovita g. arevalo',
+    'mr. edgar g. pedrera',
+    'mrs. julie d. pedrera',
+    'mr. wilfredo valencia',
+    'mrs. fe t. valencia',
+    'mr. robert ybanez',
+    'mrs. julita ybanez',
+    'mr. rey s. santillan',
+    'mrs. juliet v. santillan',
+    'mr. edwin ballarta',
+    'mrs. reina b. villarente'
   ],
   bestMan: [
-    'Mr. Rinan V. Estrera',
+    'mr. CARLO K. tercio'
   ],
   maidOfHonor: [
-    'Dr. Mae Charisse A. Bernardes'
+    'MS. KRASNAVA D. PEDRERA'
   ],
-  matronOfHonor: [
-    'Ms. Jean Marie Bernardes-Cole'
-  ],
+ 
   groomsmen: [
-    'Mr. Nick Orland V. Sacedor',
-    'Mr. Loyd Albert V. Sacedor',
-    'Mr. Leandrei Von L. Tonalete',
-    'Mr. John Paul A. Adobo',
+    'Mr. MARK CHARLIE T. KILAPKILAP',
+    'mr. keam t. kilapkilap',
+    'mr. james daryl eladro',
+    'mr. jay-m baybayon'
   ],
   bridesmaids: [
-    'Mrs. Chonelyn A. Estrera',
-    'Ms. Krasnava D. Pedrera',
-    'Ms. Kheena Machete',
-    'Ms. Efamae Kaecy D. Grisonez'
+    'ms. keesha marie g. baybayon',
+    'ms. hera amor p. alburo',
+    'ms. carla k. tercio',
+    'ms. sheena jaugan'
   ],
   secondarySponsors: {
     candle: [
-      'Mr. Lent Del Rosario',
-      'Mrs. Stephanie Del Rosario'
+      'Mr. edmil p. grisonez',
+      'mrs. jennifer g. grisonez'
     ],
     cord: [
-      'Mr. Elbert S. Coma',
-      'Ms. Grace S. Benaro'
+      'mr. paul alvin sacedor',
+      'mrs. dianne joy a. sacedor'
     ],
     veil: [
-      'Mr. Lester Walden M. Vaporoso',
-      'Mrs. Iris A. Vaporoso'
+     'mr. JAY EBINA',
+     'mrs. JONAH B. EBINA'
     ],
   },
   ringBearer: [
-    'Daryl Joe C. Adobo'
+    'IKE RANIER B. VILLARENTE'
   ],
   bibleBearer: [
-    'Lee Axel C. Demate'
+    'rashday r. pragas',
+    'IVAAN ASH K. TERCIO'
   ],
   coinBearer: [
-   'Orlando D. Sacedor Jr.'
+   'BRIX DOMINIC B. CANTALLOPEZ'
   ],
   flowerGirls: [
-    'Esmeralda S. Cabilin',
-    'Hope Precious C. Abenoja',
-    'Cessna Avery A. Vaporoso',
-    'Athaliah Cielle A. Estrera'
+     'rylee s. plantilla',
+     'danuelle nissi f. sonido',
+     'marina veera b. seno',
+     'JANAIAH DWYNN B. EBINA'
   ],
   littleBride: [
-    'Deanielle Adira B. Cole'
+     'jaedie rosalIA g. grisonez'
   ],
 } as const
 
@@ -119,7 +105,7 @@ const SECTIONS: EntourageSection[] = [
   { title: 'Principal sponsors', kind: 'columns', names: ENTOURAGE_LIST.principalSponsors },
   { title: 'Best man', kind: 'simple', names: ENTOURAGE_LIST.bestMan },
   { title: 'Maid of honor', kind: 'simple', names: ENTOURAGE_LIST.maidOfHonor },
-  { title: 'Matron of honor', kind: 'simple', names: ENTOURAGE_LIST.matronOfHonor },
+  // { title: 'Matron of honor', kind: 'simple', names: ENTOURAGE_LIST.matronOfHonor },
   { title: 'Groomsmen', kind: 'simple', names: ENTOURAGE_LIST.groomsmen },
   { title: 'Bridesmaids', kind: 'simple', names: ENTOURAGE_LIST.bridesmaids },
   {
@@ -142,7 +128,7 @@ function NameList({ names }: { names: readonly string[] }) {
   const cleaned = names.map((name) => name.trim()).filter(Boolean)
   if (cleaned.length === 0) return null
   return (
-    <ul className="mt-1.5 space-y-1">
+    <ul className="mt-1.5 space-y-1 uppercase">
       {cleaned.map((name) => (
         <li key={name} className="font-display text-[13px] leading-relaxed text-sage-700">
           {name}
@@ -156,7 +142,7 @@ function TwoColumnNames({ names }: { names: readonly string[] }) {
   const cleaned = names.map((name) => name.trim()).filter(Boolean)
   if (cleaned.length === 0) return null
   return (
-    <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">
+    <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 uppercase">
       {cleaned.map((name) => (
         <li key={name} className="min-w-0 font-display text-[11px] leading-relaxed text-sage-700">
           {name}
