@@ -33,7 +33,7 @@ function notify() {
   listeners.forEach((listener) => listener())
 }
 
-/** Start music on first envelope tap (browser requires a user gesture). */
+/** Start music when the guest opens the invitation (browser requires a user gesture). */
 export function startWeddingMusic() {
   const el = getAudio()
   if (started && !el.paused) return

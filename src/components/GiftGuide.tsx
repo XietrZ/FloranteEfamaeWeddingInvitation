@@ -5,7 +5,7 @@ export function GiftGuide() {
   return (
     <motion.section
       id="gift-guide"
-      className="mx-auto flex w-full max-w-lg flex-col items-center px-6 pb-10 pt-6 text-center"
+      className="guest-section scroll-mt-20 mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-14 text-center sm:px-6"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -14,7 +14,7 @@ export function GiftGuide() {
       <FloralDivider className="" />
       
       <h2 className="flex flex-col items-center text-sage-800 ">
-        <span className="font-couple mt-3  text-[2.75rem] leading-none sm:text-[3.25rem] ">
+        <span className="font-script mt-3  text-[2.75rem] leading-none sm:text-[3.25rem] ">
           Gift Guide
         </span>
       </h2>

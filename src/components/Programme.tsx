@@ -106,8 +106,8 @@ function ProgrammeIcon({ kind }: { kind: 'welcome' | 'ceremony' | 'celebration' 
 export function Programme() {
   return (
     <motion.section
-      id="programme"
-      className="mx-auto flex w-full max-w-lg flex-col items-center px-6 pb-10 pt-6 text-center"
+      id="timeline"
+      className="guest-section scroll-mt-20 mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-14 text-center sm:px-6"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -118,8 +118,8 @@ export function Programme() {
         <span className="font-display text-[13px] font-medium uppercase tracking-[0.42em] sm:text-[14px]">
           The
         </span>
-        <span className="font-couple -mt-1 text-[2.75rem] leading-none sm:text-[3.25rem]">
-          Programme
+        <span className="font-script -mt-1 text-[2.75rem] leading-none sm:text-[3.25rem]">
+          Timeline
         </span>
       </h2>
 

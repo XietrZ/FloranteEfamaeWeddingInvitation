@@ -48,16 +48,18 @@ function defaultSettings(): WeddingSettings {
   return {
     id: 'demo-settings',
     couple_names: 'Florante & Efamae Kaecy',
-    wedding_date: '2027-06-12T15:00:00+08:00',
+    wedding_date: '2027-01-07T13:00:00+08:00',
     invitation_message:
-      'With joyful hearts, we invite you to witness our vows and celebrate the beginning of our life together.',
-    ceremony_location: 'St. Joseph Parish Church',
-    ceremony_address: '123 Garden Lane, Makati City',
-    ceremony_maps_url: 'https://maps.google.com',
-    reception_location: 'The Sage Pavilion',
-    reception_address: '88 Beige Avenue, Taguig City',
-    reception_maps_url: 'https://maps.google.com',
-    schedule_info: 'Ceremony begins at 3:00 PM. Guests are kindly requested to arrive by 2:30 PM.',
+      'Humbly request the honor of your presence to rejoice with us, as we celebrate the Holy Sacrament of Matrimony.',
+    ceremony_location: 'Our Lady of the Most Holy Rosary Parish',
+    ceremony_address: 'Naval, Biliran',
+    ceremony_maps_url:
+      'https://maps.google.com/?q=Our+Lady+of+the+Most+Holy+Rosary+Parish+Naval+Biliran',
+    reception_location: 'Provincial Civic Center',
+    reception_address: 'Calumpang, Naval',
+    reception_maps_url:
+      'https://maps.google.com/?q=Provincial+Civic+Center+Calumpang+Naval+Biliran',
+    schedule_info: 'Ceremony begins at 1:00 PM. Guests are kindly requested to arrive by 12:30 PM.',
     dress_code: 'Formal attire in sage green and beige tones is warmly encouraged.',
     colors_to_avoid:
       'Please avoid wearing white, ivory, or sage green reserved for the couple and entourage.',
@@ -79,7 +81,7 @@ function defaultFaqs(): WeddingFaq[] {
       id: 'demo-faq-1',
       question: 'Where will the wedding ceremony take place?',
       answer:
-        'St. Joseph Parish Church\n123 Garden Lane, Makati City\nDirections: https://maps.google.com',
+        'Our Lady of the Most Holy Rosary Parish\nNaval, Biliran\nDirections: https://maps.google.com/?q=Our+Lady+of+the+Most+Holy+Rosary+Parish+Naval+Biliran',
       display_order: 1,
       is_active: true,
       created_at: nowIso(),
@@ -88,7 +90,7 @@ function defaultFaqs(): WeddingFaq[] {
       id: 'demo-faq-2',
       question: 'Where will the reception be held?',
       answer:
-        'The Sage Pavilion\n88 Beige Avenue, Taguig City\nDirections: https://maps.google.com',
+        'Provincial Civic Center\nCalumpang, Naval\nDirections: https://maps.google.com/?q=Provincial+Civic+Center+Calumpang+Naval+Biliran',
       display_order: 2,
       is_active: true,
       created_at: nowIso(),
@@ -96,7 +98,7 @@ function defaultFaqs(): WeddingFaq[] {
     {
       id: 'demo-faq-3',
       question: 'What time should we arrive?',
-      answer: 'Ceremony begins at 3:00 PM. Guests are kindly requested to arrive by 2:30 PM.',
+      answer: 'Ceremony begins at 1:00 PM. Guests are kindly requested to arrive by 12:30 PM.',
       display_order: 3,
       is_active: true,
       created_at: nowIso(),

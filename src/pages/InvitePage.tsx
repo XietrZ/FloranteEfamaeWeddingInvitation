@@ -1,21 +1,7 @@
-import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Countdown } from '../components/Countdown'
-import { CurtainOpening } from '../components/CurtainOpening'
-import { DressCode } from '../components/DressCode'
-import { Entourage } from '../components/Entourage'
-import { FaqAccordion } from '../components/FaqAccordion'
-import { Gallery } from '../components/Gallery'
-import { GiftGuide } from '../components/GiftGuide'
-import { DeckledBorder } from '../components/DeckledBorder'
-import { InviteIntroWithGuestName } from '../components/InviteIntroWithGuestName'
-import { MusicToggle } from '../components/MusicToggle'
-import { Programme } from '../components/Programme'
+import { GuestInvitation } from '../components/GuestInvitation'
 import { RsvpSection } from '../components/RsvpSection'
-import { SectionPager } from '../components/SectionPager'
-import { ThankYou } from '../components/ThankYou'
-import { Venue } from '../components/Venue'
 import { fetchInvitation } from '../lib/api'
 import type { GuestPublic, InvitationPayload } from '../lib/types'
 
@@ -24,7 +10,6 @@ export function InvitePage() {
   const [payload, setPayload] = useState<InvitationPayload | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
-  const [opened, setOpened] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -78,50 +63,18 @@ export function InvitePage() {
   const { guest, settings, faqs } = payload
 
   return (
-    <div className="invite-shell relative">
-      <DeckledBorder />
-
-      {!opened && (
-        <CurtainOpening
-          coupleNames={settings.couple_names}
-          weddingDate={settings.wedding_date}
-          onOpened={() => {
-            const viewport = document.querySelector('.invite-viewport')
-            if (viewport instanceof HTMLElement) viewport.scrollTop = 0
-            setOpened(true)
-          }}
+    <GuestInvitation
+      settings={settings}
+      faqs={faqs}
+      guestName={guest.guest_name.trim()}
+      rsvp={
+        <RsvpSection
+          token={token}
+          guest={guest}
+          settings={settings}
+          onGuestUpdate={handleGuestUpdate}
         />
-      )}
-
-      {opened ? <MusicToggle /> : null}
-
-      <div className="invite-viewport">
-        <motion.main
-          className="relative"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: opened ? 1 : 0.35 }}
-          transition={{ duration: 0.6 }}
-        >
-          <SectionPager active={opened}>
-            <InviteIntroWithGuestName guest={guest} settings={settings} />
-            <Countdown weddingDate={settings.wedding_date} />
-            <Programme />
-            <Entourage />
-            <Venue settings={settings} />
-            <DressCode settings={settings} />
-            <GiftGuide />
-            <RsvpSection
-              token={token}
-              guest={guest}
-              settings={settings}
-              onGuestUpdate={handleGuestUpdate}
-            />
-            <Gallery />
-            <FaqAccordion faqs={faqs} settings={settings} />
-            <ThankYou coupleNames={settings.couple_names} />
-          </SectionPager>
-        </motion.main>
-      </div>
-    </div>
+      }
+    />
   )
 }

@@ -23,9 +23,8 @@ function AppChrome({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {/* Guest pages: ginkgo emboss outside the burnt frame; admin keeps its backdrop */}
       {isGuestInvite ? (
-        <div className="invite-page-backdrop pointer-events-none fixed inset-0 -z-10" aria-hidden />
+        <div className="guest-paper pointer-events-none fixed inset-0 -z-10" aria-hidden />
       ) : (
         <WeddingBackground />
       )}

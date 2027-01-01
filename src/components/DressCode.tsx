@@ -262,7 +262,7 @@ export function DressCode({ settings }: DressCodeProps) {
   return (
     <motion.section
       id="dress-code"
-      className="mx-auto flex w-full max-w-lg flex-col items-center overflow-x-hidden px-6 pb-10 pt-6 text-center"
+      className="guest-section scroll-mt-20 mx-auto flex w-full max-w-3xl flex-col items-center overflow-x-hidden px-4 py-14 text-center sm:px-6"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -272,7 +272,7 @@ export function DressCode({ settings }: DressCodeProps) {
       
 
       <h2 className="flex flex-col items-center text-sage-800 ">
-        <span className="font-couple mt-1  text-[2.75rem] leading-none sm:text-[3.25rem] ">
+        <span className="font-script mt-1  text-[2.75rem] leading-none sm:text-[3.25rem] ">
           Dress Code
         </span>
       </h2>

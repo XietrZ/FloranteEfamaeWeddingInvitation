@@ -221,7 +221,7 @@ export function Entourage() {
     <>
       <motion.section
         id="entourage"
-        className="mx-auto flex w-full max-w-lg flex-col items-center px-6 py-10 text-center"
+        className="guest-section scroll-mt-20 mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-14 text-center sm:px-6"
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
@@ -229,7 +229,7 @@ export function Entourage() {
       >
         <FloralDivider className="" />
         <h2 className="flex flex-col items-center text-sage-800">
-          <span className="font-couple text-[2.75rem] leading-none sm:text-[3.25rem]">
+          <span className="font-script text-[2.75rem] leading-none sm:text-[3.25rem]">
             Entourage
           </span>
         </h2>
@@ -239,7 +239,7 @@ export function Entourage() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-6 inline-flex min-h-12 bg-sage-700 items-center justify-center border border-sage-300/70 bg-sage-300 px-6 py-3  text-xs font-semibold uppercase tracking-[0.14em] text-beige-50 transition hover:bg-sage-800 "
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-sage-700 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ivory transition hover:bg-sage-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
         
        >
           View entourage
@@ -249,16 +249,7 @@ export function Entourage() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed z-[80] flex items-center justify-center p-3 sm:p-4"
-            style={{
-              top: 'calc(var(--invite-border-inset) + var(--invite-content-clip))',
-              bottom: 'calc(var(--invite-border-inset) + var(--invite-content-clip))',
-              left: 0,
-              right: 0,
-              marginInline: 'auto',
-              width:
-                'min(calc(100% - (var(--invite-border-inset) * 2) - (var(--invite-content-clip) * 2)), calc(var(--invite-frame-max) - (var(--invite-border-inset) * 2) - (var(--invite-content-clip) * 2)))',
-            }}
+            className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -267,7 +258,7 @@ export function Entourage() {
             <button
               type="button"
               aria-label="Close entourage dialog"
-              className="absolute inset-0 bg-beige"
+              className="absolute inset-0 bg-sage-900/35"
               onClick={() => setOpen(false)}
             />
             <motion.div
@@ -275,7 +266,7 @@ export function Entourage() {
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
-              className="relative z-10 flex max-h-full w-full max-w-[min(100%,22rem)] flex-col overflow-hidden rounded-3xl bg-beige-50"
+              className="relative z-10 flex max-h-[min(100%,40rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-ivory shadow-xl"
               initial={{ opacity: 0, y: 12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
